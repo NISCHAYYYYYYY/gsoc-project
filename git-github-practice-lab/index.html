@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="An interactive Git and GitHub practice lab for beginners." />
+  <title>Git & GitHub Practice Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="GitLab home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>commit<span class="brand-dot">.</span>lab</span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">▦</span> Overview</button>
+        <button class="nav-item" data-page="playground"><span class="nav-icon">⌘</span> Git playground</button>
+        <button class="nav-item" data-page="challenges"><span class="nav-icon">◇</span> Challenges</button>
+        <button class="nav-item" data-page="quiz"><span class="nav-icon">☷</span> Quick quiz</button>
+        <button class="nav-item" data-page="glossary"><span class="nav-icon">▤</span> Git glossary</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="streak-card">
+          <div class="streak-top"><span>YOUR PRACTICE</span><span class="streak-flame">✦</span></div>
+          <div class="streak-number"><span id="streakCount">1</span> day</div>
+          <p>Small steps make strong contributors.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">N</div>
+          <div><strong>My workspace</strong><small>Git learner</small></div>
+          <span class="profile-menu">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbPage">Overview</strong></div>
+        <div class="top-actions">
+          <span class="save-indicator"><i></i> Progress saved locally</span>
+          <button class="icon-button" id="resetProgress" title="Reset progress" aria-label="Reset progress">↻</button>
+        </div>
+      </header>
+
+      <section class="page active" id="page-overview">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow">YOUR DEVELOPER JOURNEY</div>
+            <h1>Build your Git confidence<span class="accent">.</span></h1>
+            <p class="subheading">Learn the workflow. Practise the commands. Get ready to contribute.</p>
+          </div>
+          <div class="hero-badge"><span class="hero-orbit">⌘</span><span>LEARN BY DOING</span></div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-label">COMPLETED CHALLENGES <span>↗</span></div><div class="stat-value" id="statChallenges">0</div><div class="stat-foot">Out of 6 practice tasks</div></article>
+          <article class="stat-card"><div class="stat-label">QUIZ ACCURACY <span>◎</span></div><div class="stat-value" id="statAccuracy">—</div><div class="stat-foot">Based on your quiz attempts</div></article>
+          <article class="stat-card"><div class="stat-label">COMMANDS PRACTISED <span>⌘</span></div><div class="stat-value" id="statCommands">0</div><div class="stat-foot">In the interactive playground</div></article>
+          <article class="stat-card"><div class="stat-label">LEARNING LEVEL <span>✧</span></div><div class="stat-value level-value" id="statLevel">Starter</div><div class="stat-foot">Keep practising to level up</div></article>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div><h2>Your learning path</h2></div><span class="muted">6 short challenges</span></div>
+        <div class="learning-grid" id="overviewChallenges"></div>
+        <div class="bottom-grid">
+          <article class="panel terminal-preview">
+            <div class="panel-heading"><div><div class="eyebrow">COMMAND OF THE DAY</div><h3>git status</h3></div><span class="command-tag">BASICS</span></div>
+            <p>Checks the current state of your working directory and staging area.</p>
+            <div class="terminal-line"><span>$</span> git status <button class="copy-button" data-copy="git status">Copy</button></div>
+          </article>
+          <article class="panel tip-panel">
+            <div class="tip-icon">✦</div><div><div class="eyebrow">A QUICK REMINDER</div><h3>Commits are checkpoints.</h3><p>Make small, meaningful commits. A clear commit history makes your work easier to understand and review.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-playground">
+        <div class="page-title-row"><div><div class="eyebrow">INTERACTIVE PRACTICE</div><h1>Git playground<span class="accent">.</span></h1><p class="subheading">Try common Git commands in a safe, simulated repository.</p></div><span class="pill green-pill">● SIMULATED REPOSITORY</span></div>
+        <div class="playground-layout">
+          <div class="panel terminal-panel">
+            <div class="terminal-header"><div class="traffic"><i></i><i></i><i></i></div><span>nischay@practice-lab: ~/my-project</span><button id="clearTerminal">Clear</button></div>
+            <div class="terminal-output" id="terminalOutput"><p class="terminal-welcome">Welcome to your practice repository.<br>Type <code>help</code> to see available commands.</p></div>
+            <form id="commandForm" class="command-form"><label for="commandInput">$</label><input id="commandInput" autocomplete="off" spellcheck="false" placeholder="Try: git status" /><button type="submit">Run <span>↵</span></button></form>
+          </div>
+          <aside class="panel command-guide">
+            <div class="eyebrow">COMMAND CHEATSHEET</div><h3>Try these commands</h3>
+            <p>Click a command to add it to your terminal.</p>
+            <div class="command-list">
+              <button data-command="git init"><code>git init</code><span>Start a repository</span></button>
+              <button data-command="git status"><code>git status</code><span>Check file changes</span></button>
+              <button data-command="git add ."><code>git add .</code><span>Stage all changes</span></button>
+              <button data-command='git commit -m "first commit"'><code>git commit -m "first commit"</code><span>Save a checkpoint</span></button>
+              <button data-command="git branch"><code>git branch</code><span>List branches</span></button>
+              <button data-command="git checkout -b feature"><code>git checkout -b feature</code><span>Create a branch</span></button>
+              <button data-command="git log"><code>git log</code><span>View commit history</span></button>
+              <button data-command="help"><code>help</code><span>Show all commands</span></button>
+            </div>
+          </aside>
+        </div>
+        <div class="panel repo-state">
+          <div class="panel-heading"><div><div class="eyebrow">REPOSITORY SNAPSHOT</div><h3>Current simulated state</h3></div><span class="branch-chip" id="currentBranch">⑂ main</span></div>
+          <div class="repo-metrics"><div><small>Repository</small><strong id="repoStatus">Not initialized</strong></div><div><small>Staged files</small><strong id="stagedCount">0</strong></div><div><small>Commits</small><strong id="commitCount">0</strong></div><div><small>Branches</small><strong id="branchCount">1</strong></div></div>
+          <div class="branch-visual" id="branchVisual"><span class="branch-node"></span><span class="branch-line"></span><span class="branch-label">main · initial workspace</span></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-challenges">
+        <div class="page-title-row"><div><div class="eyebrow">PRACTICE TRACK</div><h1>Git challenges<span class="accent">.</span></h1><p class="subheading">Complete each task to build a reliable Git workflow.</p></div><span class="pill" id="challengeProgress">0 / 6 completed</span></div>
+        <div class="challenge-list" id="challengeList"></div>
+      </section>
+
+      <section class="page" id="page-quiz">
+        <div class="page-title-row"><div><div class="eyebrow">CHECK YOUR KNOWLEDGE</div><h1>Quick quiz<span class="accent">.</span></h1><p class="subheading">Test your understanding of Git and GitHub basics.</p></div><span class="pill">5 QUESTIONS</span></div>
+        <div class="quiz-layout">
+          <div class="panel quiz-panel" id="quizPanel">
+            <div class="quiz-progress"><span id="questionCounter">QUESTION 1 OF 5</span><span id="quizProgressText">0% completed</span></div>
+            <div class="progress-track"><div id="quizProgressBar"></div></div>
+            <div id="quizContent"></div>
+          </div>
+          <aside class="panel quiz-side"><div class="quiz-side-icon">?</div><h3>Think before you choose.</h3><p>Read each question carefully. You can review your score at the end and try again.</p><div class="quiz-best"><small>BEST SCORE</small><strong id="bestScore">—</strong></div></aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-glossary">
+        <div class="page-title-row"><div><div class="eyebrow">QUICK REFERENCE</div><h1>Git glossary<span class="accent">.</span></h1><p class="subheading">Simple explanations for words you'll see while contributing.</p></div></div>
+        <div class="glossary-tools"><input type="search" id="glossarySearch" placeholder="Search a Git term..." /><span id="glossaryCount">12 terms</span></div>
+        <div class="glossary-grid" id="glossaryGrid"></div>
+      </section>
+
+      <footer class="footer"><span>commit.lab</span><span>Practice locally · Learn confidently · Contribute openly</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
